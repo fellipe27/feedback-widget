@@ -1,0 +1,12 @@
+<header class="w-full flex">
+    <span class="text-xl leading-6 mx-auto">Leave your feedback</span>
+    <app-close-button (closeWidget)="handleCloseWidget()"></app-close-button>
+</header>
+<div class="w-full flex py-8 gap-2">
+    @for (item of feedbackTypes | keyvalue; track item.key) {
+        <button type="button" (click)="onFeedbackTypeChanged(item.value)" class="w-24 flex flex-col flex-1 items-center py-5 gap-2 rounded-lg border-2 border-transparent focus:outline-none focus:border-[#8257E6] bg-zinc-800 hover:border-[#8257E6]">
+            <img [src]="item.value.image.source" [alt]="item.value.image.alt" />
+            <span>{{ item.value.title }}</span>
+        </button>
+    }
+</div>

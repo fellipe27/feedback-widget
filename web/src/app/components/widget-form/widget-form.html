@@ -1,0 +1,12 @@
+<div class="w-[calc(100vw-2rem)] p-4 flex flex-col items-center relative rounded-2xl mb-4 shadow-lg md:w-auto bg-zinc-900">
+    @if (feedbackSent) {
+        <app-feedback-success-step (resetFeedbackSent)="handleRestartFeedback()" (closeWidget)="handleCloseWidget()"></app-feedback-success-step>
+    } @else if (!feedbackType) {
+        <app-feedback-type-step [feedbackTypes]="feedbackTypes" (setFeedbackType)="setFeedbackType($event)" (closeWidget)="handleCloseWidget()"></app-feedback-type-step>
+    } @else {
+        <app-feedback-content-step [feedbackType]="feedbackType" (resetFeedbackType)="resetFeedbackType()" (onFeedbackSent)="onFeedbackSent()" (closeWidget)="handleCloseWidget()"></app-feedback-content-step>
+    }
+    <footer class="text-xs text-neutral-400">
+        <span>Made with ♥️ by <a href="https://github.com/fellipe27" target="_blank" class="underline underline-offset-2">Paulo Fellipe</a></span>
+    </footer>
+</div>

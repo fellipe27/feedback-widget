@@ -1,0 +1,23 @@
+<header class="w-full flex justify-center">
+    <button type="button" (click)="onFeedbackRestartRequested()" class="absolute top-5 left-5">
+        <img src="arrow-left.png" alt="Arrow left image" class="w-4 h-4" />
+    </button>
+    <span class="flex items-center gap-2 text-xl leading-6">
+        <img [src]="feedbackType.image.source" [alt]="feedbackType.image.alt" class="w-6 h-6" />
+        {{ feedbackType.title }}
+    </span>
+    <app-close-button (closeWidget)="handleCloseWidget()"></app-close-button>
+</header>
+<form (submit)="handleSubmitFeedback($event)" class="w-full my-4">
+    <textarea placeholder="Tell us in detail what is happening..." (input)="setComment($event)" class="min-w-76 w-full min-h-28 text-sm border resize-none p-2 rounded-md focus:ring-1 focus:outline-none bg-transparent border-zinc-600 placeholder-zinc-400 text-zinc-100 focus:border-[#8257E6] focus:ring-[#8257E6]"></textarea>
+    <footer class="flex gap-2 mt-2">
+        <app-screenshot-button [screenshot]="screenshot" (onScreenshotTook)="onScreenshotTook($event)"></app-screenshot-button>
+        <button type="submit" [disabled]="comment.length == 0 || isSendingFeedback" class="p-2 rounded-md border-transparent flex flex-1 items-center justify-center text-sm transition-colors disabled:opacity-50 focus:outline-none focus:ring-2 focus:ring-offset-2 bg-[#8257E6] hover:bg-[#996DFF] focus:ring-offset-zinc-900 focus:ring-[#8257E6] disabled:hover:bg-[#8257E6]">
+            @if (isSendingFeedback) {
+                <app-loading></app-loading>
+            } @else {
+                Send feedback
+            }
+        </button>
+    </footer>
+</form>

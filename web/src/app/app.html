@@ -1,0 +1,4 @@
+<main (click)="handleCloseWidget($event)" class="w-screen h-screen bg-[#09090A] text-zinc-100">
+    <app-widget [isWidgetOpen]="isWidgetOpen" (changeWidgetOpenState)="handleChangeWidgetOpenState()"></app-widget>
+</main>
+<router-outlet />
