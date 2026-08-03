@@ -1,5 +1,4 @@
 # 🚀 Feedback Widget
-
 A feedback widget project with:
 - Angular frontend for feedback submission
 - Spring Boot backend for feedback persistence and email notification
@@ -23,7 +22,7 @@ A feedback widget project with:
 - **PostgreSQL** - Relational database
 
 ## 🗂️ Project structure
-```md
+```text
 feedback-widget/
     - server/                                   # Spring Boot backend application
         - src/main/java/com/example/server/     # Java source code
@@ -50,7 +49,6 @@ feedback-widget/
 ```
 
 ## ⚙️ Setup
-
 ### 1. Clone repository
 ```bash
 git clone https://github.com/fellipe27/feedback-widget.git
@@ -58,9 +56,8 @@ cd feedback-widget
 ```
 
 ### 2. Backend setup
-
 Create a `.env` file in `server/` based on `.env.example`:
-```bash
+```text
 DATABASE_DB=your-database-name
 DATABASE_URL=jdbc:postgresql://localhost:5432/your-database-name
 DATABASE_USERNAME=your-database-username
@@ -86,7 +83,6 @@ npm install
 ```
 
 ### 5. Run backend
-
 Run locally:
 ```bash
 cd ../server
@@ -106,17 +102,15 @@ npm start
 ```
 
 ## ▶️ Application usage
-
 - Frontend: `http://localhost:4200`
 - Backend API: `http://localhost:8080/api/v1`
 
 > The frontend uses `environment.apiUrl` set to `http://localhost:8080/api/v1`.
 
 ## 📚 API Endpoints
-
 ### Submit feedback
 Endpoint:
-```md
+```text
 POST /feedbacks
 ```
 Request body (JSON):
