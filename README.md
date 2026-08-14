@@ -1,18 +1,14 @@
-# 🚀 Feedback Widget
-A feedback widget project with:
-- Angular frontend for feedback submission
-- Spring Boot backend for feedback persistence and email notification
-- PostgreSQL database storage
-- Screenshot capture support
+# Feedback Widget
+A feedback widget project with Angular frontend for feedback submission, Spring Boot backend for feedback persistence and email notification, PostgreSQL database storage and Screenshot capture support.
 
-## 📌 Features
+## Features
 - Widget UI with feedback type selection
 - Submit feedback with screenshot attachment (base64 PNG)
 - Persist feedback in PostgreSQL
 - Send notification email for each new feedback
 - Separate web frontend and server backend apps
 
-## 🛠️ Technologies
+## Technologies
 - **Angular** - Frontend framework
 - **Tailwind CSS** - Styling utilities
 - **html2canvas-pro** - Screenshot capture
@@ -21,34 +17,7 @@ A feedback widget project with:
 - **Spring Mail** - Email notifications
 - **PostgreSQL** - Relational database
 
-## 🗂️ Project structure
-```text
-feedback-widget/
-    - server/                                   # Spring Boot backend application
-        - src/main/java/com/example/server/     # Java source code
-            - config/                           # Spring configuration classes
-            - controller/                       # REST controllers and endpoints
-            - domain/                           # Domain enums and value objects
-            - dto/                              # Request/response objects
-            - model/                            # JPA entities for persistence
-            - repository/                       # Spring Data repositories
-            - service/                          # Business logic and email handling
-            - ServerApplication.java            # Backend entrypoint
-        - src/main/resources/                   
-            - application.properties            # Application configuration
-        - src/test/java/com/example/server/     # Unit and integration tests
-    - web/                                      # Angular frontend application
-        - public/                               # Static web assets
-        - src/                                  # Frontend source code
-            - app/                              # Main app module and components
-                - @types/                       # Shared TypeScript types
-                - components/                   # Widget and UI components
-                - environments/                 # Environment configuration
-                - services/                     # HTTP services and API clients
-                - app.ts                        # Root application component
-```
-
-## ⚙️ Setup
+## Setup
 ### 1. Clone repository
 ```bash
 git clone https://github.com/fellipe27/feedback-widget.git
@@ -101,13 +70,13 @@ cd ../web
 npm start
 ```
 
-## ▶️ Application usage
+## Application usage
 - Frontend: `http://localhost:4200`
 - Backend API: `http://localhost:8080/api/v1`
 
-> The frontend uses `environment.apiUrl` set to `http://localhost:8080/api/v1`.
+The frontend uses `environment.apiUrl` set to `http://localhost:8080/api/v1`.
 
-## 📚 API Endpoints
+## API Endpoints
 ### Submit feedback
 Endpoint:
 ```text
@@ -125,13 +94,7 @@ Response:
 - `201 Created` on success
 - `400 Bad Request` if validation fails
 
-## 🔐 Security
+## Security
 - Sensitive values are stored in `server/.env`
 - `.env.example` is provided for setup guidance
 - Screenshot input is validated as Base64 PNG
-
-## 📄 License
-MIT
-
-## 👨‍💻 Author
-Developed by **[Paulo Fellipe](https://github.com/fellipe27)**
